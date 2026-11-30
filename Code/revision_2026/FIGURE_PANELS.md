@@ -1,6 +1,6 @@
 # Figure panels and their code
 
-Every panel of the final figures (main, Extended Data, Supplementary; figure PDFs of 18 Nov 2026). `made_by`: **this repository** = code here (entry script in `figures/`, analysis steps in `analyses/`); MCFA = [saezlab/kidney_biopsies_MCFA]; atlas = snRNA/snATAC atlas construction; colleague / UK Biobank = other authors' code (not in this folder; where public, the note names the folder under `Code/`); wet lab / image = no analysis code; not found = no code for this panel on the analysis server. `re-run check`: result of re-running the entry script on the saved analysis outputs (12 Nov 2026) and comparing it with the file used in the published figure.
+Every panel of the final figures (main, Extended Data, Supplementary; figure PDFs of 18 Nov 2026). `made_by`: **this repository** = code here (entry script in `figures/`, analysis steps in `analyses/`); MCFA = [saezlab/kidney_biopsies_MCFA]; atlas = snRNA/snATAC atlas construction; colleague / UK Biobank = other authors' code (not in this folder; where public, the note names the folder under `Code/`); wet lab / image = no analysis code; not found = no code for this panel on the analysis server. `re-run check`: result of re-running the entry script on the saved analysis outputs (12 Nov 2026; 20 Nov 2026 where stated) and comparing it with the file used in the published figure.
 
 
 ## Fig. 1
@@ -36,7 +36,7 @@ Every panel of the final figures (main, Extended Data, Supplementary; figure PDF
 | b | Xenium design schematic | image |  |  |  |
 | c | mean factor 1 score (ULM) per core vs eGFR | this repository | `figures/Fig3/Fig3c_factor1_per_core_vs_egfr.py` | pixel-identical to the published source file |  |
 | d | Xenium transcripts + PhenoCycler protein images | image |  |  |  |
-| e | RNF152 / NFKBIZ in PT vs aPT per core | colleague |  |  | Xenium team notebook |
+| e | RNF152 / NFKBIZ in PT vs aPT per core | this repository | `figures/Fig3/Fig3e_rnf152_nfkbiz_pt_vs_apt.py` | values reproduced: the 24 condition means agree with the print within 0.004, both P values reproduced; no pixel comparison, the published plot was not saved as a file (20 Nov 2026) | analysis by Sidrah Maryam; `analyses/13_xenium_pt_apt_gene_expression` |
 | f | distance-bounded Voronoi graph and one 2-hop neighbourhood (core K16) | this repository | `figures/Fig3/Fig3f_voronoi_2hop_neighbourhood.py` | identical except the title, which now shows the public core id (plus anti-aliasing specks) |  |
 | g | cell-type composition of 2-hop neighbourhoods vs factor 1 | this repository | `figures/Fig3/Fig3g_celltype_composition_vs_factor1.py` | pixel-identical to the published source file |  |
 | h | cell-cell interactions aPT -> immune vs factor 1 | this repository | `figures/Fig3/Fig3h_cci_apt_to_immune_vs_factor1.py` | pixel-identical to the published source file |  |
@@ -82,8 +82,8 @@ Every panel of the final figures (main, Extended Data, Supplementary; figure PDF
 | a | cell-type composition of the glomerular niches | this repository | `figures/Fig6/Fig6a_niche_vs_celltype_heatmap.py` | pixel-identical to the published source file |  |
 | b | glomerular niche maps of K50 (crescent) and K18 | this repository | `figures/Fig6/Fig6b_niche_maps_K50_K18.py` | identical except the title, which now shows the public core id | H&E and protein images are microscopy |
 | c | Xenium marker genes in glomerular niche 20 | this repository | `figures/Fig6/Fig6c_niche20_marker_dotplot.py` | byte-identical |  |
-| d | CCI in glomerular niche 20; PEC as sender | colleague |  |  | LIANA + CrossTalkeR; see Code/CCI_Niches in this GitHub repository |
-| e | CCI in glomerular niche 20; PEC as sender | colleague |  |  | LIANA + CrossTalkeR; see Code/CCI_Niches in this GitHub repository |
+| d | cell-cell interaction network of glomerular niche 20 (LIANA + CrossTalkeR) | this repository | `figures/Fig6/Fig6d_cci_network_niche20.R` | edge table reproduced (36 edges, maximum weight 484.29, widths 0.1-1.1); plot not re-drawn: CrossTalkeR not installed (20 Nov 2026) | analysis by Sidrah Maryam; `analyses/12_xenium_niche_cci_liana_crosstalker` (an earlier version of the script is in Code/CCI_Niches) |
+| e | ligand-receptor pairs with PEC as sender in glomerular niche 20 | this repository | `figures/Fig6/Fig6e_pec_sender_top_lr_dotplot.py` | re-drawn: the 4 pairs and 16 dots of the print, same colour range; no pixel comparison (20 Nov 2026) | analysis by Sidrah Maryam; `analyses/12_xenium_niche_cci_liana_crosstalker` |
 | f | PEC marker genes, niche 20 vs other niches | this repository | `figures/Fig6/Fig6f_pec_niche20_vs_other_dotplot.py` | pixel-identical to the published source file |  |
 | g | snRNA-seq PEC and immune subclusters mapped onto Xenium (K50, K18) | this repository | `figures/Fig6/Fig6g_immune_subclusters_xenium.py`<br>`figures/Fig6/Fig6g_pec_subclusters_xenium.py` | identical except the title, which now shows the public core id |  |
 | h | PHATE of the PEC subclusters and crescent score | this repository | `figures/Fig6/Fig6h_pec_phate_clusters_crescent.py` | pixel-identical to the published source file |  |
@@ -152,22 +152,22 @@ Every panel of the final figures (main, Extended Data, Supplementary; figure PDF
 | h | niche enrichment by eGFR group | this repository | `figures/ED4/ED4h_egfr_group_enrichment.py` | pixel-identical to the published source file |  |
 | i | condition composition of the niches | this repository | `figures/ED4/ED4i_condition_stacked_bars.py` | pixel-identical to the published source file |  |
 | j | Hallmark pathway scores per niche | this repository | `figures/ED4/ED4j_hallmark_niches.py` | pixel-identical to the published source file |  |
-| k | top ligands in niche 1 with aPT as sender | colleague |  |  | LIANA + CrossTalkeR; see Code/CCI_Niches in this GitHub repository |
+| k | alluvial plot of ligand-receptor interactions with aPT as sender in niche 1 | this repository | `figures/ED4/ED4k_apt_sender_alluvial_niche1.R` | the 16 flows reproduce the strata of the published PDF; plot not re-drawn: CrossTalkeR not installed (20 Nov 2026) | analysis by Sidrah Maryam; `analyses/12_xenium_niche_cci_liana_crosstalker`; the 16 flows are the 8 highest- and the 8 lowest-scoring aPT-sender interactions |
 
 ## Extended Data Fig. 5
 
 | panel | content | made by | entry script(s) | re-run check | note |
 |---|---|---|---|---|---|
-| a | NELL1 IHC/IF, overexpression, bulk RNA-seq | wet lab |  |  |  |
-| b | NELL1 IHC/IF, overexpression, bulk RNA-seq | wet lab |  |  |  |
-| c | NELL1 IHC/IF, overexpression, bulk RNA-seq | wet lab |  |  |  |
-| d | NELL1 IHC/IF, overexpression, bulk RNA-seq | wet lab |  |  |  |
-| e | NELL1 IHC/IF, overexpression, bulk RNA-seq | wet lab |  |  |  |
-| f | NELL1 IHC/IF, overexpression, bulk RNA-seq | wet lab |  |  |  |
-| g | NELL1 IHC/IF, overexpression, bulk RNA-seq | wet lab |  |  |  |
-| h | NELL1 IHC/IF, overexpression, bulk RNA-seq | wet lab |  |  |  |
-| i | NELL1 IHC/IF, overexpression, bulk RNA-seq | wet lab |  |  |  |
-| j | NELL1 IHC/IF, overexpression, bulk RNA-seq | wet lab |  |  |  |
+| a | NELL1 IHC/IF in kidney tissue; lentiviral NELL1 overexpression in PT cells (qPCR, blot) | wet lab |  |  |  |
+| b | NELL1 IHC/IF in kidney tissue; lentiviral NELL1 overexpression in PT cells (qPCR, blot) | wet lab |  |  |  |
+| c | NELL1 IHC/IF in kidney tissue; lentiviral NELL1 overexpression in PT cells (qPCR, blot) | wet lab |  |  |  |
+| d | NELL1 IHC/IF in kidney tissue; lentiviral NELL1 overexpression in PT cells (qPCR, blot) | wet lab |  |  |  |
+| e | NELL1 IHC/IF in kidney tissue; lentiviral NELL1 overexpression in PT cells (qPCR, blot) | wet lab |  |  |  |
+| f | NELL1 IHC/IF in kidney tissue; lentiviral NELL1 overexpression in PT cells (qPCR, blot) | wet lab |  |  |  |
+| g | bulk RNA-seq of NELL1-overexpressing vs backbone PT cells: volcano (g), top-50 heat map (h), Hallmark GSEA (i), TF activity (j) | colleague |  |  | DESeq2 / fgsea analysis by Sidrah Maryam; the script of this experiment is not in this repository (`analyses/15_bulk_rnaseq_deseq2` holds a script of the same kind for other experiments) |
+| h | bulk RNA-seq of NELL1-overexpressing vs backbone PT cells: volcano (g), top-50 heat map (h), Hallmark GSEA (i), TF activity (j) | colleague |  |  | DESeq2 / fgsea analysis by Sidrah Maryam; the script of this experiment is not in this repository (`analyses/15_bulk_rnaseq_deseq2` holds a script of the same kind for other experiments) |
+| i | bulk RNA-seq of NELL1-overexpressing vs backbone PT cells: volcano (g), top-50 heat map (h), Hallmark GSEA (i), TF activity (j) | colleague |  |  | DESeq2 / fgsea analysis by Sidrah Maryam; the script of this experiment is not in this repository (`analyses/15_bulk_rnaseq_deseq2` holds a script of the same kind for other experiments) |
+| j | bulk RNA-seq of NELL1-overexpressing vs backbone PT cells: volcano (g), top-50 heat map (h), Hallmark GSEA (i), TF activity (j) | colleague |  |  | DESeq2 / fgsea analysis by Sidrah Maryam; the script of this experiment is not in this repository (`analyses/15_bulk_rnaseq_deseq2` holds a script of the same kind for other experiments) |
 
 ## Extended Data Fig. 6
 
@@ -185,18 +185,18 @@ Every panel of the final figures (main, Extended Data, Supplementary; figure PDF
 
 | panel | content | made by | entry script(s) | re-run check | note |
 |---|---|---|---|---|---|
-| a | APP IHC, ciPEC APP overexpression, co-culture bulk RNA-seq | wet lab |  |  |  |
-| b | APP IHC, ciPEC APP overexpression, co-culture bulk RNA-seq | wet lab |  |  |  |
-| c | APP IHC, ciPEC APP overexpression, co-culture bulk RNA-seq | wet lab |  |  |  |
-| d | APP IHC, ciPEC APP overexpression, co-culture bulk RNA-seq | wet lab |  |  |  |
-| e | APP IHC, ciPEC APP overexpression, co-culture bulk RNA-seq | wet lab |  |  |  |
-| f | APP IHC, ciPEC APP overexpression, co-culture bulk RNA-seq | wet lab |  |  |  |
-| g | APP IHC, ciPEC APP overexpression, co-culture bulk RNA-seq | wet lab |  |  |  |
-| h | APP IHC, ciPEC APP overexpression, co-culture bulk RNA-seq | wet lab |  |  |  |
-| i | APP IHC, ciPEC APP overexpression, co-culture bulk RNA-seq | wet lab |  |  |  |
-| j | APP IHC, ciPEC APP overexpression, co-culture bulk RNA-seq | wet lab |  |  |  |
-| k | APP IHC, ciPEC APP overexpression, co-culture bulk RNA-seq | wet lab |  |  |  |
-| l | APP IHC, ciPEC APP overexpression, co-culture bulk RNA-seq | wet lab |  |  |  |
+| a | APP IHC in kidney tissue; lentiviral APP770 overexpression in ciPECs (qPCR, blot); co-culture schematic | wet lab |  |  |  |
+| b | APP IHC in kidney tissue; lentiviral APP770 overexpression in ciPECs (qPCR, blot); co-culture schematic | wet lab |  |  |  |
+| c | APP IHC in kidney tissue; lentiviral APP770 overexpression in ciPECs (qPCR, blot); co-culture schematic | wet lab |  |  |  |
+| d | APP IHC in kidney tissue; lentiviral APP770 overexpression in ciPECs (qPCR, blot); co-culture schematic | wet lab |  |  |  |
+| e | APP IHC in kidney tissue; lentiviral APP770 overexpression in ciPECs (qPCR, blot); co-culture schematic | wet lab |  |  |  |
+| f | APP IHC in kidney tissue; lentiviral APP770 overexpression in ciPECs (qPCR, blot); co-culture schematic | wet lab |  |  |  |
+| g | bulk RNA-seq of APP770 vs backbone ciPECs after co-culture: top-50 heat map (g), volcano (h), Hallmark GSEA (i) | colleague |  |  | DESeq2 / fgsea analysis by Sidrah Maryam; the script of this experiment is not in this repository (`analyses/15_bulk_rnaseq_deseq2` holds a script of the same kind for other experiments) |
+| h | bulk RNA-seq of APP770 vs backbone ciPECs after co-culture: top-50 heat map (g), volcano (h), Hallmark GSEA (i) | colleague |  |  | DESeq2 / fgsea analysis by Sidrah Maryam; the script of this experiment is not in this repository (`analyses/15_bulk_rnaseq_deseq2` holds a script of the same kind for other experiments) |
+| i | bulk RNA-seq of APP770 vs backbone ciPECs after co-culture: top-50 heat map (g), volcano (h), Hallmark GSEA (i) | colleague |  |  | DESeq2 / fgsea analysis by Sidrah Maryam; the script of this experiment is not in this repository (`analyses/15_bulk_rnaseq_deseq2` holds a script of the same kind for other experiments) |
+| j | bulk RNA-seq of immune cells co-cultured with APP770 vs backbone ciPECs: top-50 heat map (j), volcano (k), Hallmark GSEA (l) | colleague |  |  | DESeq2 / fgsea analysis by Sidrah Maryam; the script of this experiment is not in this repository (`analyses/15_bulk_rnaseq_deseq2` holds a script of the same kind for other experiments) |
+| k | bulk RNA-seq of immune cells co-cultured with APP770 vs backbone ciPECs: top-50 heat map (j), volcano (k), Hallmark GSEA (l) | colleague |  |  | DESeq2 / fgsea analysis by Sidrah Maryam; the script of this experiment is not in this repository (`analyses/15_bulk_rnaseq_deseq2` holds a script of the same kind for other experiments) |
+| l | bulk RNA-seq of immune cells co-cultured with APP770 vs backbone ciPECs: top-50 heat map (j), volcano (k), Hallmark GSEA (l) | colleague |  |  | DESeq2 / fgsea analysis by Sidrah Maryam; the script of this experiment is not in this repository (`analyses/15_bulk_rnaseq_deseq2` holds a script of the same kind for other experiments) |
 
 ## Supplementary Fig. 1
 
@@ -298,9 +298,9 @@ Every panel of the final figures (main, Extended Data, Supplementary; figure PDF
 
 | panel | content | made by | entry script(s) | re-run check | note |
 |---|---|---|---|---|---|
-| a | Xenium QC per core | colleague |  |  | Xenium team notebook; see Code/Preprocessing_Xenium in this GitHub repository |
-| b | Xenium QC per core | colleague |  |  | Xenium team notebook; see Code/Preprocessing_Xenium in this GitHub repository |
-| c | Xenium QC per core | colleague |  |  | Xenium team notebook; see Code/Preprocessing_Xenium in this GitHub repository |
+| a | Xenium QC per cell by core and run: total transcripts (a), unique transcripts (b), cell area (c) | this repository | `figures/S11/S11a-c_xenium_qc_boxplots_per_core.py` | boxes equal the print (quartiles, median and maximum of every box); tick labels differ: public ids (20 Nov 2026) | analysis by Sidrah Maryam; `analyses/14_xenium_qc_per_core` (an earlier notebook is in Code/Preprocessing_Xenium); the script names cores by public ids |
+| b | Xenium QC per cell by core and run: total transcripts (a), unique transcripts (b), cell area (c) | this repository | `figures/S11/S11a-c_xenium_qc_boxplots_per_core.py` | boxes equal the print (quartiles, median and maximum of every box); tick labels differ: public ids (20 Nov 2026) | analysis by Sidrah Maryam; `analyses/14_xenium_qc_per_core` (an earlier notebook is in Code/Preprocessing_Xenium); the script names cores by public ids |
+| c | Xenium QC per cell by core and run: total transcripts (a), unique transcripts (b), cell area (c) | this repository | `figures/S11/S11a-c_xenium_qc_boxplots_per_core.py` | boxes equal the print (quartiles, median and maximum of every box); tick labels differ: public ids (20 Nov 2026) | analysis by Sidrah Maryam; `analyses/14_xenium_qc_per_core` (an earlier notebook is in Code/Preprocessing_Xenium); the script names cores by public ids |
 | d | Xenium per-core QC vs biopsy age | this repository | `figures/S11/S11d_qc_metrics_vs_biopsy_age.py` | pixel-identical to the file on disk; the published version places control cores at 0-5 y (code: 24.8 y) |  |
 
 ## Supplementary Fig. 12
